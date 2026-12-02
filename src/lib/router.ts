@@ -12,6 +12,7 @@ export type RoutePath =
   | "/insights"
   | `/insights/${InsightSlug}`
   | "/about"
+  | "/principles"
   | "/contact"
   | "/privacy"
   | "/terms"
@@ -37,6 +38,7 @@ export const ROUTE_TITLES: Record<RoutePath, string> = {
   "/insights/reachability-cve-triage": "Cutting Security Scanner Noise with CISA KEV, EPSS & Call-Graph Reachability — NEXMANCER",
   "/insights/offline-ocr-pdfa-archival": "Turning Scanned Records into Searchable ISO PDF/A Archives Offline — NEXMANCER",
   "/about": "About, Leadership & Engineering Ethos — NEXMANCER PRIVATE LIMITED",
+  "/principles": "Engineering Principles — NEXMANCER PRIVATE LIMITED",
   "/contact": "Book a Discovery Call or Submit a Problem Brief — NEXMANCER",
   "/privacy": "Privacy Policy (DPDP Act 2023) — NEXMANCER PRIVATE LIMITED",
   "/terms": "Terms of Use — NEXMANCER PRIVATE LIMITED",
@@ -63,6 +65,7 @@ export const ROUTE_PAGE_NAMES: Record<RoutePath, string> = {
   "/insights/reachability-cve-triage": "Engineering Note · Reachability CVE Triage",
   "/insights/offline-ocr-pdfa-archival": "Engineering Note · Offline OCR Archival",
   "/about": "About, Leadership & Ethos",
+  "/principles": "Engineering Principles",
   "/contact": "Discovery & Contact",
   "/privacy": "Legal · Privacy Policy",
   "/terms": "Legal · Terms of Use",

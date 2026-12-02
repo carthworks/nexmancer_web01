@@ -23,6 +23,7 @@ const COLS: { h: string; links: LinkItem[] }[] = [
       { l: "Products (/products)", href: "/products" },
       { l: "Engineering Notes (/insights)", href: "/insights" },
       { l: "About & Leadership (/about)", href: "/about" },
+      { l: "Principles (/principles)", href: "/principles" },
       { l: "Trust & Security (/trust)", href: "/trust" },
       { l: "Book a Call (/contact)", href: "/contact" },
     ],

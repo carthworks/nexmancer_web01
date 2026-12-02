@@ -617,15 +617,86 @@ export type TeamMember = {
 };
 
 export const TEAM: TeamMember[] = [
+  {
+    name: "Karthikeyan T",
+    role: "Founder & Lead Systems Architect",
+    credentials: "Systems Architecture · Applied AI · Application Security",
+    bio: "Founded NEXMANCER to help businesses solve high-consequence engineering problems without agency bloat or black-box AI hype. Leads system architecture across verifiable AI, vulnerability reachability, local-first archival systems, and cloud-native platforms.",
+    focus: ["System Architecture", "Cited RAG & Bayesian Models", "AppSec & Reachability", "Full-Stack Engineering"],
+    linkedin: "https://www.linkedin.com/in/carthworks",
+  },
+];
 
-  // {
-  //   name: "Karthikeyan T",
-  //   role: "Founder & Lead Systems Architect",
-  //   credentials: "Systems Architecture · Applied AI · Application Security",
-  //   bio: "Founded NEXMANCER to help businesses solve high-consequence engineering problems without agency bloat or black-box AI hype. Leads system architecture across verifiable AI, vulnerability reachability, local-first archival systems, and cloud-native platforms.",
-  //   focus: ["System Architecture", "Cited RAG & Bayesian Models", "AppSec & Reachability", "Full-Stack Engineering"],
-  //   linkedin: "https://www.linkedin.com/in/carthworks",
-  // },
+export type PrincipleItem = {
+  id: string;
+  title: string;
+  desc: string;
+  /** Isometric 3D block coordinates [x, y, z] in a 0..2 voxel grid */
+  blocks: [number, number, number][];
+};
+
+export const PRINCIPLES: PrincipleItem[] = [
+  {
+    id: "business-objectives",
+    title: "Architecture aligned to business objectives",
+    desc: "Our primary priority is measurable operational impact. We start by mapping your real bottlenecks and unit economics, then design software that fits how your teams actually operate.",
+    blocks: [
+      [0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0],
+      [0, 0, 1], [1, 0, 1], [0, 1, 1],
+      [0, 0, 2],
+    ],
+  },
+  {
+    id: "agile-delivery",
+    title: "Iterative, milestone-verified delivery",
+    desc: "We break complex builds into compact 2-week stages. Each stage ships working, verifiable software for your team to test — eliminating late-stage surprises and accelerating time to value.",
+    blocks: [
+      [0, 0, 0], [1, 0, 0], [2, 0, 0],
+      [0, 1, 0], [1, 1, 0],
+      [0, 0, 1], [1, 0, 1],
+      [0, 0, 2],
+    ],
+  },
+  {
+    id: "dedicated-architects",
+    title: "Direct principal architect ownership",
+    desc: "Every discovery sprint and architecture review is led directly by practicing systems architects — never handed off to junior account managers or fragmented outsourcing layers.",
+    blocks: [
+      [0, 0, 0], [2, 0, 0], [0, 2, 0], [2, 2, 0],
+      [0, 0, 1], [1, 1, 1], [2, 2, 1],
+      [1, 1, 2],
+    ],
+  },
+  {
+    id: "evidence-backed",
+    title: "Deterministic & evidence-backed systems",
+    desc: "Whether it is AST call-graph reachability, cited hybrid RAG, or Bayesian IRT scoring, we build systems whose outputs are auditable, reproducible, and backed by verifiable sources.",
+    blocks: [
+      [0, 0, 0], [1, 0, 0], [0, 1, 0],
+      [1, 1, 1], [2, 1, 1], [1, 2, 1],
+      [1, 1, 2], [2, 1, 2],
+    ],
+  },
+  {
+    id: "modern-communication",
+    title: "Transparent communication & 100% IP handover",
+    desc: "Weekly live demos, direct engineer-to-engineer channels, and full transfer of source code, Dockerfiles, and architecture runbooks so your team owns everything independently.",
+    blocks: [
+      [0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0],
+      [0, 0, 1], [2, 1, 1],
+      [0, 0, 2], [0, 1, 2],
+    ],
+  },
+  {
+    id: "proven-technologies",
+    title: "Latest yet battle-tested technologies",
+    desc: "Every component we select is proven in production. We pair reliable foundations — TypeScript, Python, PostgreSQL, Kubernetes — with practical applied AI and local-first security.",
+    blocks: [
+      [0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0],
+      [0, 0, 1], [1, 1, 1],
+      [0, 0, 2], [1, 1, 2],
+    ],
+  },
 ];
 
 export type CaseStudySlug = "reachability-triage" | "deterministic-grading" | "airgapped-rag";

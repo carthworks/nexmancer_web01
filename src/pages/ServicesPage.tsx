@@ -1,3 +1,4 @@
+import PrinciplesSection from "../components/PrinciplesSection";
 import SecurityAI from "../components/SecurityAI";
 import TechnologyGrid from "../components/TechnologyGrid";
 import { SOLUTIONS, ENGAGEMENT_MODELS, PIPELINE, type ServiceSlug } from "../data/content";
@@ -445,6 +446,7 @@ export default function ServicesPage({ slug }: { slug?: ServiceSlug }) {
     </section>
     {!slug && (
       <>
+        <PrinciplesSection />
         <TechnologyGrid />
         <SecurityAI />
       </>

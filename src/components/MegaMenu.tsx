@@ -86,6 +86,7 @@ const FOOTERS: Record<NavMenuKey, { note: string; links: Link[] }> = {
     note: `Engage via: ${ENGAGEMENT_MODELS.map((m) => m.badge.split(" · ")[0]).join(" · ")}`,
     links: [
       { label: "Capabilities", href: "/services#technology" },
+      { label: "Engineering principles", href: "/principles" },
       { label: "AI × Security research", href: "/services#security" },
       { label: "All services", href: "/services" },
     ],

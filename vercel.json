@@ -33,6 +33,7 @@
     { "source": "/insights", "destination": "/insights/index.html" },
     { "source": "/insights/:slug", "destination": "/insights/:slug/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/principles", "destination": "/principles/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },

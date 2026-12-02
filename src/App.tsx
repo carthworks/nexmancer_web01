@@ -17,6 +17,7 @@ import ContactPage from "./pages/ContactPage";
 import InsightsPage from "./pages/InsightsPage";
 import LegalPage from "./pages/LegalPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import PrinciplesPage from "./pages/PrinciplesPage";
 import ProductsPage from "./pages/ProductsPage";
 import ServicesPage from "./pages/ServicesPage";
 import TrustPage from "./pages/TrustPage";
@@ -70,6 +71,7 @@ function renderRoute(route: RoutePath) {
     return <InsightsPage slug={slug} />;
   }
   if (route === "/about") return <AboutPage />;
+  if (route === "/principles") return <PrinciplesPage />;
   if (route === "/contact") return <ContactPage />;
   if (route === "/privacy") return <LegalPage docKey="privacy" />;
   if (route === "/terms") return <LegalPage docKey="terms" />;
@@ -113,7 +115,11 @@ export default function App({ initialRoute }: { initialRoute?: RoutePath } = {})
       <PageLoader initialRoute={initialRoute} />
       <ScrollProgress />
       <Navbar currentRoute={route} />
-      <main id="main">{renderRoute(route)}</main>
+      <main id="main">
+        <div key={route} className="nx-cube-page-enter">
+          {renderRoute(route)}
+        </div>
+      </main>
       <Footer />
       <ConsentBanner />
     </div>

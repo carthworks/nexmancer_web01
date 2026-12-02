@@ -190,6 +190,16 @@ const ROUTES = [
       "Learn about NEXMANCER PRIVATE LIMITED, our engineering headquarters in Coimbatore, India, our first-principles ethos, and our 6-stage delivery lifecycle.",
   },
   {
+    route: "/principles",
+    outFile: "principles/index.html",
+    canonical: "https://nexmancer.com/principles",
+    priority: "0.8",
+    changefreq: "monthly",
+    title: "Engineering Principles — NEXMANCER PRIVATE LIMITED",
+    description:
+      "How NEXMANCER architects, verifies, and delivers custom software, verifiable AI, and secure systems.",
+  },
+  {
     route: "/contact",
     outFile: "contact/index.html",
     canonical: "https://nexmancer.com/contact",
