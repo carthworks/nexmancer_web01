@@ -8,33 +8,10 @@ import { Arrow, ArrowUpRight, Button, Container } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const CYCLE_MS = 6500; // long enough to read one problem → outcome
-const HEADLINE_DISPLAY_MS = 6500;
-const HEADLINE_TRANSITION_MS = 680;
-
-// export const HERO_ROTATING_PHRASES = [
-//   "intelligent technology.",
-//   "AI-powered solutions.",
-//   "business innovation.",
-//   "secure digital platforms.",
-//   "scalable software.",
-//   "measurable outcomes.",
-// ] as const;
-export const HERO_ROTATING_PHRASES = [
-  "intelligent technology.",
-  "AI-powered solutions.",
-  "custom software.",
-  "secure digital platforms.",
-  "data-driven automation.",
-  "scalable cloud systems.",
-] as const;
 
 export default function Hero() {
   const [activeIdx, setActiveIdx] = useState(1);
   const [paused, setPaused] = useState(false);
-  const [phraseState, setPhraseState] = useState<{ current: number; exiting: number | null }>({
-    current: 0,
-    exiting: null,
-  });
   const [tabHidden, setTabHidden] = useState(false);
   const reduced = usePrefersReducedMotion();
 
@@ -45,27 +22,6 @@ export default function Hero() {
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, []);
-
-  useEffect(() => {
-    if (reduced || tabHidden) return;
-    let clearExitTimeout: number | undefined;
-
-    const intervalId = window.setInterval(() => {
-      setPhraseState((prev) => {
-        const next = (prev.current + 1) % HERO_ROTATING_PHRASES.length;
-        return { current: next, exiting: prev.current };
-      });
-      window.clearTimeout(clearExitTimeout);
-      clearExitTimeout = window.setTimeout(() => {
-        setPhraseState((prev) => ({ ...prev, exiting: null }));
-      }, HEADLINE_TRANSITION_MS);
-    }, HEADLINE_DISPLAY_MS);
-
-    return () => {
-      window.clearInterval(intervalId);
-      window.clearTimeout(clearExitTimeout);
-    };
-  }, [reduced, tabHidden]);
 
   useEffect(() => {
     if (paused || reduced || tabHidden) return;
@@ -95,7 +51,7 @@ export default function Hero() {
       />
       <NetworkCanvas className="absolute inset-0 -z-10 h-full w-full opacity-45 [mask-image:linear-gradient(to_bottom,#000_45%,transparent)]" />
 
-      <Container className="my-auto grid items-center gap-8 py-8 sm:py-10 lg:grid-cols-12 lg:gap-10">
+      <Container className="my-auto grid items-center gap-6 py-6 sm:py-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Eyebrow, Headline, Supporting Copy, CTAs & Pillars Line */}
         <div className="lg:col-span-7">
           {/* Eyebrow */}
@@ -109,45 +65,25 @@ export default function Hero() {
           {/* H1 */}
           <h1
             id="hero-title"
-            className="mt-5 max-w-2xl font-extrabold leading-[1.08] tracking-[-0.035em] text-fg text-[clamp(2rem,3.6vw,3.25rem)] min-h-[3.35em]"
+            className="mt-5 max-w-2xl font-extrabold leading-[1.06] tracking-[-0.035em] text-fg text-[clamp(2rem,3.6vw,3.35rem)]"
           >
             <span className="line-mask">
-              <span style={d(80)}>We help businesses</span>
+              <span style={d(80)}>We engineer</span>
             </span>
             <span className="line-mask">
-              <span style={d(150)}>achieve more with</span>
-            </span>
-            <span className="fade-up block pt-0.5" style={d(210)}>
-              <span className="hero-rotator" aria-live="polite" aria-atomic="true">
-                {HERO_ROTATING_PHRASES.map((phrase, idx) => {
-                  const isActive = idx === phraseState.current;
-                  const isExiting = idx === phraseState.exiting;
-                  const stateClass = isActive
-                    ? "hero-phrase--active"
-                    : isExiting
-                      ? "hero-phrase--exit"
-                      : "hero-phrase--idle";
-                  return (
-                    <span
-                      key={phrase}
-                      aria-hidden={!isActive}
-                      className={`hero-phrase text-gradient ${stateClass}`}
-                    >
-                      {phrase}
-                    </span>
-                  );
-                })}
+              <span style={d(150)} className="text-gradient">
+                verifiable AI &amp; secure software.
               </span>
             </span>
           </h1>
 
           {/* Single concise buyer + outcome sentence */}
-          <p className="fade-up mt-4 max-w-xl text-base font-medium leading-relaxed text-fg/90 sm:text-lg" style={d(260)}>
-            We work with Indian SMEs, startups, universities and regulated enterprises to automate operations, put AI to work on their own data, and fix real security risks.
+          <p className="fade-up mt-4 max-w-xl text-base font-medium leading-relaxed text-fg/90 sm:text-lg" style={d(220)}>
+            We partner with Indian SMEs, startups, universities, and regulated enterprises to automate operations, deploy cited AI on your own data, and eliminate real security risks.
           </p>
 
           {/* Primary & Secondary CTAs */}
-          <div className="fade-up mt-6 flex flex-wrap items-center gap-3" style={d(340)}>
+          <div className="fade-up mt-6 flex flex-wrap items-center gap-3" style={d(300)}>
             <Button href={scheduleMailto("Discovery Call")}>
               Book a Discovery Call {SITE.schedulerUrl ? <ArrowUpRight /> : <Arrow />}
             </Button>
@@ -157,13 +93,15 @@ export default function Hero() {
           </div>
 
           {/* Concrete, checkable trust promises */}
-          <p className="fade-up mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted" style={d(410)}>
+          <p className="fade-up mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted" style={d(370)}>
             <span className="inline-flex items-center gap-1.5 text-fg/90">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
               2-week discovery sprints
             </span>
             <span aria-hidden className="text-white/25">·</span>
-            <span>NDA on request</span>
+            <a href="/trust" className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent">
+              NDA &amp; 100% IP ownership
+            </a>
             <span aria-hidden className="text-white/25">·</span>
             <span>Reply within 1 business day</span>
           </p>

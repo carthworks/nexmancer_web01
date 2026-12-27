@@ -183,17 +183,19 @@ export default function AboutSection({ asPage = false }: { asPage?: boolean } = 
                     </div>
 
                     <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-end">
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-fg transition-colors hover:border-accent/50 hover:text-accent"
+                        >
+                          <IconLinkedin className="h-4 w-4 text-accent" />
+                          Company LinkedIn <ArrowUpRight />
+                        </a>
+                      )}
                       <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-fg transition-colors hover:border-accent/50 hover:text-accent"
-                      >
-                        <IconLinkedin className="h-4 w-4 text-accent" />
-                        LinkedIn Profile <ArrowUpRight />
-                      </a>
-                      <a
-                        href={scheduleMailto(`Direct Architecture Call with ${member.name}`)}
+                        href={scheduleMailto(`Architecture Call — ${member.name}`)}
                         className="font-mono text-xs text-muted transition-colors hover:text-accent"
                       >
                         Schedule intro call →

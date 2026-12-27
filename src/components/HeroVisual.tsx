@@ -97,11 +97,34 @@ export default function HeroVisual({
   }, []);
 
   return (
-    <figure ref={wrapRef} className="nx-dial relative mx-auto flex w-full max-w-[380px] flex-col items-center sm:max-w-[460px] lg:max-w-[520px]">
+    <figure ref={wrapRef} className="nx-dial relative mx-auto flex w-full max-w-[460px] flex-col items-center lg:max-w-[520px]">
+      {/* Mobile-first pill selector (< lg): avoids tiny scaled SVG labels on 360–390px screens */}
+      <div className="mb-4 flex w-full flex-wrap gap-1.5 lg:hidden" role="tablist" aria-label="Engineering methods">
+        {nodes.map((n) => {
+          const on = n.i === activeIdx;
+          return (
+            <button
+              key={`mob-${n.code}`}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => onSelect(n.i)}
+              className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                on
+                  ? "border-accent bg-accent/15 text-fg"
+                  : "border-white/12 bg-graphite/60 text-muted hover:border-white/25 hover:text-fg"
+              }`}
+            >
+              {n.name}
+            </button>
+          );
+        })}
+      </div>
+
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full overflow-visible"
+        className="hidden h-auto w-full overflow-visible lg:block"
         role="group"
         aria-label="How NEXMANCER works: problems come in, we choose the method that fits, outcomes come out. Choose a method."
       >

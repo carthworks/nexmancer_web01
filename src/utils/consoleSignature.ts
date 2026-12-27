@@ -21,15 +21,13 @@ export function initConsoleSignature() {
   console.log("%c🚀 NEXMANCER — Building What's Next", titleStyle);
   console.log(
     "%c🏢 Organization:%c NEXMANCER PRIVATE LIMITED (Coimbatore, India)\n" +
-      "%c👨‍💻 Lead Dev:    %c Karthikeyan T (@carthworks)\n" +
-      "%c🐙 GitHub:      %chttps://github.com/carthworks · https://github.com/NEXMANCER\n" +
-      "%c💼 LinkedIn:    %chttps://www.linkedin.com/in/carthworks\n" +
+      "%c👨‍💻 Engineering: %c NEXMANCER Systems Architecture Team\n" +
+      "%c🐙 GitHub:      %chttps://github.com/NEXMANCER\n" +
+      "%c💼 LinkedIn:    %chttps://www.linkedin.com/company/nexmancer\n" +
       "%c✉️  Contact:     %cbusiness@nexmancer.com\n" +
-      "%c📦 Repository:  %chttps://github.com/carthworks/nexmancer_web01\n" +
       "%c✨ Mission:     %c\"Intelligent software, AI systems, cybersecurity, data and cloud solutions.\"",
     labelStyle, valStyle,
     labelStyle, valStyle,
-    labelStyle, linkStyle,
     labelStyle, linkStyle,
     labelStyle, linkStyle,
     labelStyle, linkStyle,
@@ -47,7 +45,7 @@ export function initConsoleSignature() {
   const nxTools = {
     version: "1.0.0",
     company: "NEXMANCER PRIVATE LIMITED",
-    developer: "Karthikeyan T (@carthworks)",
+    developer: "NEXMANCER Systems Architecture Team",
     location: "Coimbatore, Tamil Nadu, India",
     domains: ["Software", "AI", "Cybersecurity", "Data", "Cloud"],
     products: [

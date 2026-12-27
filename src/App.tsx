@@ -1,15 +1,14 @@
 import { useEffect, useRef } from "react";
-import AboutSection from "./components/AboutSection";
 import CaseStudies from "./components/CaseStudies";
+import ConsentBanner from "./components/ConsentBanner";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import { GlobalStrip } from "./components/GlobalSection";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
-import ProblemsSection from "./components/ProblemsSection";
-import ProductPipeline from "./components/ProductPipeline";
 import PageLoader from "./components/PageLoader";
-import ConsentBanner from "./components/ConsentBanner";
+import PrinciplesSection from "./components/PrinciplesSection";
+import ProblemsSection from "./components/ProblemsSection";
 import type { CaseStudySlug, InsightSlug, ServiceSlug } from "./data/content";
 import { useRoute, type RoutePath } from "./lib/router";
 import AboutPage from "./pages/AboutPage";
@@ -92,16 +91,13 @@ function renderRoute(route: RoutePath) {
       {/* 3. PROOF OF WORK: CASE STUDIES */}
       <CaseStudies />
 
-      {/* 4. ENGINEERING METHODOLOGY */}
-      <ProductPipeline />
+      {/* 4. ENGINEERING PRINCIPLES */}
+      <PrinciplesSection />
 
-      {/* 5. COMPANY FOUNDATIONS, LEADERSHIP & ENGINEERING ETHOS */}
-      <AboutSection />
-
-      {/* 6. GLOBAL PRESENCE — one line (full map lives on /about) */}
+      {/* 5. GLOBAL PRESENCE — one line (full map lives on /about) */}
       <GlobalStrip />
 
-      {/* 7. CONTACT & DISCOVERY */}
+      {/* 6. CONTACT & DISCOVERY */}
       <ContactSection />
     </>
   );

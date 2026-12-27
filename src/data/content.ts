@@ -108,6 +108,7 @@ export type ProblemItem = {
   outcome: string;
   timeline: string;
   domainKey: DomainKey;
+  serviceSlug: ServiceSlug;
 };
 
 export const PROBLEMS: ProblemItem[] = [
@@ -122,6 +123,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Eliminate repetitive data entry and gain a single, auditable system of record.",
     timeline: "4–8 week build",
     domainKey: "software",
+    serviceSlug: "custom-software",
   },
   {
     id: "ai-citations",
@@ -134,6 +136,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Your team gets answers they can verify, fair assessment scoring, and zero external data leakage.",
     timeline: "2-week sprint · 6-week rollout",
     domainKey: "ai",
+    serviceSlug: "ai-and-automation",
   },
   {
     id: "alert-fatigue",
@@ -146,6 +149,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Cut false-positive alert noise so engineers focus only on vulnerabilities that are actually reachable.",
     timeline: "2–4 week integration",
     domainKey: "security",
+    serviceSlug: "security-architecture",
   },
   {
     id: "unsearchable-archives",
@@ -158,6 +162,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Turn scanned document vaults into searchable digital archives without uploading files to external clouds.",
     timeline: "3–6 week deployment",
     domainKey: "data",
+    serviceSlug: "document-digitisation",
   },
   {
     id: "cloud-scale",
@@ -170,6 +175,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Predictable performance during traffic surges and provable separation between every customer's data.",
     timeline: "4–8 week modernization",
     domainKey: "cloud",
+    serviceSlug: "cloud-infrastructure",
   },
   {
     id: "telemetry-forecasting",
@@ -182,6 +188,7 @@ export const PROBLEMS: ProblemItem[] = [
     outcome: "Fast operational visibility and 48-hour localized risk triggers for field teams.",
     timeline: "4–6 week build",
     domainKey: "data",
+    serviceSlug: "cloud-infrastructure",
   },
 ];
 
@@ -613,17 +620,31 @@ export type TeamMember = {
   credentials: string;
   bio: string;
   focus: string[];
-  linkedin: string;
+  linkedin?: string;
 };
 
 export const TEAM: TeamMember[] = [
   {
-    name: "Karthikeyan T",
-    role: "Founder & Lead Systems Architect",
-    credentials: "Systems Architecture · Applied AI · Application Security",
-    bio: "Founded NEXMANCER to help businesses solve high-consequence engineering problems without agency bloat or black-box AI hype. Leads system architecture across verifiable AI, vulnerability reachability, local-first archival systems, and cloud-native platforms.",
+    name: "NEXMANCER Systems Architecture Team",
+    role: "Principal Engineering & Applied R&D",
+    credentials: "CIN: U62099TZ2026PTC040975 · Coimbatore, Tamil Nadu",
+    bio: "Led by a three-partner engineering collective of practicing systems architects across custom software, verifiable private AI, application security reachability, and multi-tenant cloud infrastructure.",
     focus: ["System Architecture", "Cited RAG & Bayesian Models", "AppSec & Reachability", "Full-Stack Engineering"],
-    linkedin: "https://www.linkedin.com/in/carthworks",
+    linkedin: "https://www.linkedin.com/company/nexmancer",
+  },
+  {
+    name: "Dhashinamoorthy Gunasekaran",
+    role: "Director · Board of Directors",
+    credentials: "NEXMANCER PRIVATE LIMITED · MCA / Statutory Governance",
+    bio: "Statutory Director overseeing corporate governance, enterprise compliance, and commercial operations for NEXMANCER PRIVATE LIMITED.",
+    focus: ["Corporate Governance", "Statutory Compliance", "Enterprise Operations"],
+  },
+  {
+    name: "Latha",
+    role: "Director · Board of Directors",
+    credentials: "NEXMANCER PRIVATE LIMITED · MCA / Statutory Governance",
+    bio: "Statutory Director overseeing finance, administrative accountability, and institutional partnerships for NEXMANCER PRIVATE LIMITED.",
+    focus: ["Corporate Governance", "Financial Controls", "Institutional Partnerships"],
   },
 ];
 

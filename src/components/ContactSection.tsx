@@ -489,10 +489,15 @@ export default function ContactSection({ asPage = false }: { asPage?: boolean } 
                       )}
                     </div>
                   </div>
-                  <p className="mt-2.5 border-t border-white/[0.07] pt-2.5 font-mono text-[11.5px] text-muted">
-                    Alternate:{" "}
-                    <a href={`mailto:${SITE.altEmail}`} className="text-fg transition-colors hover:text-accent">
-                      {SITE.altEmail}
+                  <p className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5 font-mono text-[11.5px] text-muted">
+                    <span>
+                      Alternate:{" "}
+                      <a href={`mailto:${SITE.altEmail}`} className="text-fg transition-colors hover:text-accent">
+                        {SITE.altEmail}
+                      </a>
+                    </span>
+                    <a href="/trust" className="text-accent transition-colors hover:text-fg">
+                      NDA, IP &amp; DPDP (/trust) →
                     </a>
                   </p>
                 </div>

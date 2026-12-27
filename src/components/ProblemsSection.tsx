@@ -82,14 +82,30 @@ export default function ProblemsSection() {
                     </div>
                   </div>
 
-                  {/* Outcome Footer */}
-                  <div className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">
-                      Typical Outcome
-                    </p>
-                    <p className="mt-1 text-xs font-medium leading-relaxed text-fg/90 sm:text-[13px]">
-                      {p.outcome}
-                    </p>
+                  {/* Outcome Footer + Direct Service Track Link */}
+                  <div className="mt-6 space-y-3">
+                    <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-3.5">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">
+                        Typical Outcome
+                      </p>
+                      <p className="mt-1 text-xs font-medium leading-relaxed text-fg/90 sm:text-[13px]">
+                        {p.outcome}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <a
+                        href={`/services/${p.serviceSlug}`}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent transition-colors hover:text-fg"
+                      >
+                        Explore service track <span aria-hidden>→</span>
+                      </a>
+                      <a
+                        href={scheduleMailto(p.method)}
+                        className="font-mono text-[11px] text-muted transition-colors hover:text-fg"
+                      >
+                        Scope sprint
+                      </a>
+                    </div>
                   </div>
                 </article>
               </Reveal>
